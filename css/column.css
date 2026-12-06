@@ -232,7 +232,11 @@
   font-size: 1rem;
   line-height: 1.95;
   color: var(--ink-2);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
+/* 長いURL等のリンクも狭い画面で折り返す */
+.col-article__body a { overflow-wrap: anywhere; word-break: break-word; }
 .col-article__body h2 {
   margin: 52px 0 18px;
   padding-bottom: 12px;
