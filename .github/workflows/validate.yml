@@ -1,0 +1,35 @@
+name: validate
+
+# コラムの生成物が原稿と一致しているか、リンク切れやSEO必須項目の
+# 不足がないかを検証します。
+# ※ このワークフローは検証のみを行います。
+#   自動コミットや main への push は一切行いません。
+
+on:
+  push:
+    branches-ignore: []
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: チェックアウト
+        uses: actions/checkout@v4
+
+      - name: Python セットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 依存インストール（標準ライブラリのみ・実質no-op）
+        run: pip install -r requirements.txt
+
+      - name: ビルド整合性チェック（生成物が原稿と一致しているか）
+        run: python scripts/build_columns.py --check
+
+      - name: サイト検証（リンク切れ・SEO必須項目・URL重複）
+        run: python scripts/validate_site.py

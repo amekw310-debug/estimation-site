@@ -77,3 +77,42 @@ new-company-site/
 フッターで新しいページを作れます。作ったらヘッダーとフッターの
 ナビゲーションにリンクを追加してください。
 （例：プロフィール / 実績紹介 / よくある質問 など）
+
+---
+
+## 積算コラム（ブログ）の仕組み
+
+Markdown の原稿を追加して Python のビルドスクリプトを実行するだけで、
+記事ページ・一覧・トップの新着・サイトマップが自動生成されます。
+外部ライブラリは不要（Python 3 標準ライブラリのみ）です。
+
+```
+content/columns/スラッグ.md      … 記事原稿（YAMLフロントマター＋Markdown）
+templates/column-*.html          … 記事ページ・一覧ページのひな形
+scripts/build_columns.py         … ビルド（記事HTML・一覧・新着・sitemap.xml を生成）
+scripts/validate_site.py         … 検証（リンク切れ・SEO必須項目・URL重複）
+css/column.css / js/column.js    … コラム専用のスタイル・カテゴリー絞り込み
+column/                          … 生成されたコラムページ（自動生成）
+assets/img/column/               … コラム用画像（default.png は共通サムネイル）
+sitemap.xml                      … 公開ページと公開記事のサイトマップ（自動生成）
+```
+
+### 記事を追加する最短手順
+
+```bash
+# 1) テンプレートをコピーして原稿を書く
+cp content/columns/_TEMPLATE.md.txt content/columns/your-slug.md
+#    （status を published にし、date を設定、本文を記入）
+
+# 2) ビルド（記事・一覧・新着・sitemap を自動生成）
+python3 scripts/build_columns.py
+
+# 3) 検証（任意）
+python3 scripts/validate_site.py
+
+# 4) 作業ブランチへコミット＆プッシュ（main へ直接 push しない）
+git add . && git commit -m "コラム追加：タイトル" && git push
+```
+
+詳しい運用手順は **`COLUMN_GUIDE.md`**、記事計画は **`COLUMN_PLAN.md`**、
+作業ルールは **`CLAUDE.md`** を参照してください。
