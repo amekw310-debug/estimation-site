@@ -90,9 +90,22 @@
     <!-- コラム一覧 -->
     <section class="section" style="padding-top:28px">
       <div class="container">
-          <div class="col-empty">
-            <p class="col-empty__title">コラムは現在準備中です。</p>
-            <p class="col-empty__text">積算業務の外注・数量拾い・費用などに関する記事を順次公開してまいります。お急ぎのご相談は<a href="../contact.html">お問い合わせ</a>よりご連絡ください。</p>
+          <div class="col-filter" role="group" aria-label="カテゴリーで絞り込み">
+            <button type="button" class="col-filter__btn is-active" data-filter="all" aria-pressed="true">すべて</button>
+            <button type="button" class="col-filter__btn" data-filter="積算代行・外注" aria-pressed="false">積算代行・外注</button>
+          </div>
+          <noscript><p class="col-note">※ カテゴリー絞り込みには JavaScript を使用します。JavaScript が無効な場合もすべての記事をご覧いただけます。</p></noscript>
+          <div class="col-cards" id="col-list">
+          <article class="col-card" data-category="積算代行・外注">
+            <a class="col-card__link" href="sekisan-daiko/">
+              <span class="col-card__thumb"><img src="../assets/img/column/sekisan-daiko.png" alt="建築積算代行の業務範囲と外注するメリットを解説するK.seqの積算コラム" loading="lazy" width="1200" height="675"></span>
+              <span class="col-card__body">
+                <span class="col-card__meta"><span class="col-card__cat">積算代行・外注</span><time class="col-card__date" datetime="2026-12-06">2026.12.06</time></span>
+                <span class="col-card__title">積算代行とは？外注できる業務範囲と依頼するメリット</span>
+                <span class="col-card__desc">積算代行とはどのようなサービスなのか、建築積算や数量拾いを外注するメリット、依頼できる業務範囲を解説します。積算業務の人手不足や繁忙期の外注先をお探しの積算事務所・建設会社様へ。</span>
+              </span>
+            </a>
+          </article>
           </div>
       </div>
     </section>

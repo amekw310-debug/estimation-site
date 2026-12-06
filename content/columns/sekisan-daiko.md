@@ -15,7 +15,7 @@ keywords:
   - 積算業務委託
 thumbnail: "sekisan-daiko.png"
 thumbnail_alt: "建築積算代行の業務範囲と外注するメリットを解説するK.seqの積算コラム"
-status: "draft"
+status: "published"
 ---
 
 建築工事の見積作成に欠かせない積算業務。
