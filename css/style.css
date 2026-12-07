@@ -1307,7 +1307,7 @@ select:focus-visible {
    13. 写真（イメージ画像）※ 後から追加。既存の世界観を壊さない範囲で。
    ============================================================= */
 
-/* --- ヒーロー背景写真（左にテキスト／右に写真、生成りのグラデで可読性確保） --- */
+/* --- ヒーロー背景写真（PC：左にテキスト／右に写真、生成りのグラデで可読性確保） --- */
 .hero--photo {
   background-image:
     linear-gradient(90deg,
@@ -1320,6 +1320,8 @@ select:focus-visible {
   background-position: center, center right;
   background-repeat: no-repeat;
 }
+/* PCでは写真バンドは非表示（背景写真のみを使用） */
+.hero__photo-band { display: none; }
 
 /* --- K.seqについて：作業風景の写真 --- */
 .about-figure {
@@ -1394,17 +1396,25 @@ select:focus-visible {
 
 /* --- レスポンシブ（写真） --- */
 @media (max-width: 768px) {
-  /* スマホ：写真をしっかり見せつつ、上（見出し・本文）だけ下地を濃くして可読性を確保 */
+  /* スマホ：写真は上部のバナーとして表示し、文字・ボタンは下の生成り地に。
+     （写真の上にテキストが乗ると同化してしまうため、構造ごと分ける） */
   .hero--photo {
-    background-image:
-      linear-gradient(to bottom,
-        rgba(244, 243, 239, 0.80) 0%,
-        rgba(244, 243, 239, 0.74) 38%,
-        rgba(244, 243, 239, 0.42) 62%,
-        rgba(244, 243, 239, 0.26) 100%),
-      url("../assets/img/hero.jpg");
-    background-size: cover, cover;
-    background-position: center, center right;
+    background-image: none;
+    background-color: var(--paper);
+  }
+  .hero__photo-band {
+    display: block;
+    width: 100%;
+    height: clamp(180px, 42vw, 240px);
+    background-image: url("../assets/img/hero.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-bottom: 1px solid var(--line);
+  }
+  /* バンド追加に合わせて中身の上下余白を調整 */
+  .hero--photo .hero__inner {
+    padding-block: clamp(32px, 7vw, 56px) clamp(48px, 10vw, 72px);
   }
 }
 @media (max-width: 480px) {
