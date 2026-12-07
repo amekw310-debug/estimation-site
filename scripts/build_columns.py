@@ -336,9 +336,14 @@ def load_articles():
             "status": status, "category": category,
             "date": pub_date, "updated": upd_date,
             "description": req("description"),
+            "summary": req("summary"),
+            "seo_title": req("seo_title"),
             "main_keyword": req("main_keyword"),
             "keywords": meta.get("keywords") if isinstance(meta.get("keywords"), list) else [],
             "thumbnail": thumb, "thumbnail_alt": req("thumbnail_alt") or title,
+            "cta_title": req("cta_title"),
+            "cta_text": req("cta_text"),
+            "cta_button": req("cta_button"),
             "body": body,
         })
 
@@ -373,7 +378,7 @@ def article_card(a, link, thumb_prefix):
         f'<span class="col-card__cat">{_esc(a["category"])}</span>'
         f'<time class="col-card__date" datetime="{a["date"].isoformat()}">{fmt_date(a["date"])}</time></span>\n'
         f'                <span class="col-card__title">{_esc(a["title"])}</span>\n'
-        f'                <span class="col-card__desc">{_esc(a["description"])}</span>\n'
+        f'                <span class="col-card__desc">{_esc(a.get("summary") or a["description"])}</span>\n'
         f'              </span>\n'
         f'            </a>\n'
         f'          </article>'
@@ -447,6 +452,16 @@ def build_article(a, published):
         related_html = ""
 
     url = f"{SITE_URL}/column/{a['slug']}/"
+
+    # SEOタイトル（指定が無ければ記事タイトルを使用）／記事末CTA（既定値あり）
+    seo_base = a["seo_title"] or a["title"]
+    cta_title = a["cta_title"] or "建築躯体積算・数量拾いの外注先をお探しですか？"
+    cta_text = a["cta_text"] or (
+        "K.seqでは、RC造を中心とした建築躯体積算・数量拾いに対応しています。"
+        "一部工種のみのご依頼、スポットでの業務委託についても、お気軽にご相談ください。"
+    )
+    cta_button = a["cta_button"] or "積算のご相談・お見積りはこちら"
+
     updated_block = ""
     if a["updated"]:
         updated_block = (
@@ -487,9 +502,13 @@ def build_article(a, published):
 
     repl = {
         "{{TITLE}}": _esc(a["title"]),
+        "{{SEO_TITLE}}": _esc(seo_base),
         "{{META_DESCRIPTION}}": _esc(a["description"]),
         "{{CANONICAL}}": url,
-        "{{OG_TITLE}}": _esc(f'{a["title"]}｜{TITLE_SUFFIX}'),
+        "{{OG_TITLE}}": _esc(f'{seo_base}｜{TITLE_SUFFIX}'),
+        "{{CTA_TITLE}}": _esc(cta_title),
+        "{{CTA_TEXT}}": _esc(cta_text),
+        "{{CTA_BUTTON}}": _esc(cta_button),
         "{{OG_DESCRIPTION}}": _esc(a["description"]),
         "{{OG_URL}}": url,
         "{{OG_IMAGE}}": f"{SITE_URL}/{THUMB_DIR_REL}/{a['thumbnail']}",
