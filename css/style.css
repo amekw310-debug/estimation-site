@@ -1302,3 +1302,91 @@ select:focus-visible {
   color: var(--ink);
 }
 .sample-group .samples { margin-top: 0; }
+
+/* =============================================================
+   13. 写真（イメージ画像）※ 後から追加。既存の世界観を壊さない範囲で。
+   ============================================================= */
+
+/* --- ヒーロー背景写真（左にテキスト／右に写真、生成りのグラデで可読性確保） --- */
+.hero--photo {
+  background-image:
+    linear-gradient(90deg,
+      var(--paper) 0%, var(--paper) 24%,
+      rgba(244, 243, 239, 0.74) 50%,
+      rgba(244, 243, 239, 0.32) 78%,
+      rgba(244, 243, 239, 0.12) 100%),
+    url("../assets/img/hero.jpg");
+  background-size: cover, cover;
+  background-position: center, center right;
+  background-repeat: no-repeat;
+}
+
+/* --- K.seqについて：作業風景の写真 --- */
+.about-figure {
+  margin: 0 0 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+}
+.about-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* --- 対応業務：工種の現場イメージ（3点） --- */
+.work-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 34px;
+}
+.work-photos figure {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+}
+.work-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+.work-photos figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  padding: 9px 10px;
+  border-top: 1px solid var(--line);
+}
+
+/* --- お問い合わせCTA帯：濃紺コンクリートを背景に（藍のオーバーレイで文字を確保） --- */
+.cta.on-dark {
+  background-image:
+    linear-gradient(rgba(34, 52, 86, 0.86), rgba(34, 52, 86, 0.90)),
+    url("../assets/img/cta-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* --- レスポンシブ（写真） --- */
+@media (max-width: 768px) {
+  /* スマホではヒーロー写真を薄い下地にして文字の可読性を優先 */
+  .hero--photo {
+    background-image:
+      linear-gradient(rgba(244, 243, 239, 0.90), rgba(244, 243, 239, 0.82)),
+      url("../assets/img/hero.jpg");
+    background-position: center, center;
+  }
+}
+@media (max-width: 480px) {
+  .work-photos { gap: 10px; }
+  .work-photos figcaption { font-size: 0.66rem; padding: 7px 8px; }
+}
