@@ -265,7 +265,10 @@ select:focus-visible {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(244, 243, 239, 0.95);
+  /* 初期は半透明。ヒーロー写真をヘッダー背後に透かして見せるため。
+     他ページ（背景が生成り地）では見た目に実質差異なし。
+     スクロール後は .is-scrolled でほぼ不透明になり本文との区切りを確保。 */
+  background: rgba(244, 243, 239, 0.62);
   border-bottom: 1px solid var(--line);
   transition: box-shadow 0.3s ease, background-color 0.3s ease;
 }
@@ -1397,15 +1400,19 @@ select:focus-visible {
 /* --- レスポンシブ（写真） --- */
 @media (max-width: 768px) {
   /* スマホ：写真は上部のバナーとして表示し、文字・ボタンは下の生成り地に。
-     （写真の上にテキストが乗ると同化してしまうため、構造ごと分ける） */
+     （写真の上にテキストが乗ると同化してしまうため、構造ごと分ける）
+     さらに写真はヘッダー背後まで引き上げて、半透明ヘッダー越しに透けて見せる。 */
   .hero--photo {
     background-image: none;
     background-color: var(--paper);
+    /* ヘッダー分だけ上に引き上げ、写真をヘッダー背後にも配置 */
+    margin-top: calc(-1 * var(--header-height));
   }
   .hero__photo-band {
     display: block;
     width: 100%;
-    height: clamp(180px, 42vw, 240px);
+    /* ヘッダー背後に隠れる分を加えたバンド高さ */
+    height: calc(var(--header-height) + clamp(180px, 42vw, 240px));
     background-image: url("../assets/img/hero.jpg");
     background-size: cover;
     background-position: center;
