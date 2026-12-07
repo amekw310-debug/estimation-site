@@ -1337,6 +1337,22 @@ select:focus-visible {
   object-fit: cover;
 }
 
+/* --- セクション内イメージ写真（実績・強み・料金・流れ など） --- */
+.sec-figure {
+  margin: 0 0 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+}
+.sec-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 /* --- 対応業務：工種の現場イメージ（3点） --- */
 .work-photos {
   display: grid;
