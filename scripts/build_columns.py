@@ -56,6 +56,15 @@ STATIC_PAGES = [
 ]
 
 DEFAULT_THUMB = "default.png"          # assets/img/column/ 内のファイル名
+
+# カテゴリー別の共通アイキャッチ（記事に thumbnail 指定が無いときに使用）
+CATEGORY_THUMBS = {
+    "積算代行・外注": "cat-daiko.jpg",
+    "積算の基礎知識": "cat-kiso.jpg",
+    "躯体積算・数量拾い": "cat-kutai.jpg",
+    "費用・依頼方法": "cat-hiyou.jpg",
+    "業務効率化": "cat-kouritsu.jpg",
+}
 THUMB_DIR_REL = "assets/img/column"    # リポジトリルートからの相対
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -317,7 +326,7 @@ def load_articles():
             except ValueError:
                 errors.append(f"{fn}: updated の書式が不正です（YYYY-MM-DD）→ {updated_s!r}")
 
-        thumb = req("thumbnail") or DEFAULT_THUMB
+        thumb = req("thumbnail") or CATEGORY_THUMBS.get(category, "") or DEFAULT_THUMB
         thumb_path = os.path.join(ROOT, THUMB_DIR_REL, thumb)
         if not os.path.isfile(thumb_path):
             errors.append(f"{fn}: thumbnail が見つかりません → {THUMB_DIR_REL}/{thumb}")
