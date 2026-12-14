@@ -299,6 +299,49 @@
   border-radius: var(--radius);
 }
 
+/* --- 表（工種別資料一覧など） --- */
+.col-table-wrap {
+  overflow-x: auto;
+  margin: 0 0 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.col-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.col-table thead th {
+  background: var(--paper-2);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.col-table tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.col-table tbody tr:last-child td { border-bottom: none; }
+.col-table tbody td:first-child {
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .col-table { font-size: 0.86rem; }
+  .col-table thead th, .col-table tbody td { padding: 10px 12px; }
+  .col-table tbody td:first-child { white-space: normal; }
+}
+
 /* --- 本文末の内部リンク誘導ボックス --- */
 .col-cta-box {
   margin: 48px 0 8px;

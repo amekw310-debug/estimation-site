@@ -196,6 +196,34 @@ def render_markdown(text):
         if s == "":
             flush_para(); close_lists(); i += 1; continue
 
+        # Markdownテーブル（GFM風）
+        #   | 列A | 列B |
+        #   | --- | --- |
+        #   | 値1 | 値2 |
+        if (s.startswith("|") and s.endswith("|") and i + 1 < n
+                and re.match(r"^\|[\s\-:|]+\|$", lines[i + 1].strip())):
+            flush_para(); close_lists()
+            headers = [c.strip() for c in s.strip("|").split("|")]
+            rows = []
+            j = i + 2
+            while j < n:
+                row_s = lines[j].strip()
+                if not (row_s.startswith("|") and row_s.endswith("|")):
+                    break
+                cells = [c.strip() for c in row_s.strip("|").split("|")]
+                rows.append(cells)
+                j += 1
+            out.append('<div class="col-table-wrap">')
+            out.append('<table class="col-table">')
+            out.append('<thead><tr>' + "".join(
+                "<th>" + _inline(h) + "</th>" for h in headers) + "</tr></thead>")
+            out.append("<tbody>")
+            for row in rows:
+                out.append("<tr>" + "".join(
+                    "<td>" + _inline(c) + "</td>" for c in row) + "</tr>")
+            out.append("</tbody></table></div>")
+            i = j; continue
+
         m = re.match(r"^(#{2,3})\s+(.*)$", s)
         if m:
             flush_para(); close_lists()
@@ -361,7 +389,10 @@ def load_articles():
         a for a in articles
         if a["status"] == "published" and a["date"] and a["date"] <= today
     ]
-    published.sort(key=lambda a: (a["date"], a["id"]), reverse=True)
+    # 一覧・サイトマップ・関連記事の順序は「記事番号（id）降順」で統一する。
+    # 記事の公開順が前後しても、コラム一覧では記事番号順を保てる。
+    # （トップページの新着コラムは別途「公開日」でソート：build_home_section を参照）
+    published.sort(key=lambda a: a["id"], reverse=True)
     return published, errors
 
 
@@ -554,8 +585,13 @@ def build_home_section(published):
     if not published:
         inner = ""  # 記事0件 → セクション非表示（マーカー間は空）
     else:
+        # トップの新着コラムは「公開日降順」で最新のものを先頭に（従来方針を維持）。
+        # published 自体は id 降順で渡ってくるため、ここで date で並べ直す。
+        home_items = sorted(
+            published, key=lambda a: (a["date"], a["id"]), reverse=True
+        )[:HOME_MAX]
         cards = "\n          ".join(
-            article_card(a, f'column/{a["slug"]}/', "") for a in published[:HOME_MAX]
+            article_card(a, f'column/{a["slug"]}/', "") for a in home_items
         )
         inner = (
             "\n    <!-- =======================================================\n"
