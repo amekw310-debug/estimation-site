@@ -13,23 +13,22 @@
     gtag('config', 'G-P7Q6KTG0QB');
   </script>
 
-  <title>お問い合わせ｜K.seq（個人の建築構造積算）</title>
-  <meta name="description" content="K.seq へのお問い合わせページです。建築構造積算の数量算出・お見積もり・対応可否のご相談は、こちらのフォームからご連絡ください。">
+  <title>お問い合わせ｜K.seq（建築躯体積算・数量拾い）</title>
+  <meta name="description" content="K.seq へのお問い合わせページです。建築構造積算の数量算出・お見積もり・対応可否のご相談は、こちらのフォームよりお送りください。">
 
   <!-- ファビコン -->
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
-  <!-- OGP / Twitter（SNS共有時のプレビュー） -->
+  <!-- OGP / Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="K.seq">
-  <meta property="og:title" content="お問い合わせ｜K.seq（個人の建築構造積算）">
+  <meta property="og:title" content="お問い合わせ｜K.seq（建築躯体積算・数量拾い）">
   <meta property="og:description" content="建築構造積算の数量算出・お見積もり・対応可否のご相談はこちらから。躯体工事を中心に、個人で丁寧に対応します。">
   <meta property="og:url" content="https://amekw310-debug.github.io/estimation-site/contact.html">
   <meta property="og:image" content="https://amekw310-debug.github.io/estimation-site/assets/img/ogp.png">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="stylesheet" href="css/style.css">
-  <!-- スクロール表示前に要素を隠す（ちらつき防止）。JS無効・動きを控える設定では付与されず、内容は常に表示されます。 -->
   <script>try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('js-anim');}}catch(e){}</script>
 </head>
 <body>
@@ -55,7 +54,7 @@
           <li class="global-nav__item"><a class="global-nav__link" href="index.html#price">料金</a></li>
           <li class="global-nav__item"><a class="global-nav__link" href="index.html#flow">ご依頼の流れ</a></li>
           <li class="global-nav__item"><a class="global-nav__link" href="column/">積算コラム</a></li>
-          <li class="global-nav__item global-nav__item--cta"><a class="btn btn--nav-cta" href="index.html#contact">問い合わせ（相談&amp;見積）</a></li>
+          <li class="global-nav__item global-nav__item--cta"><a class="btn btn--nav-cta" href="contact.html">問い合わせ（相談&amp;見積）</a></li>
         </ul>
       </nav>
     </div>
@@ -72,8 +71,8 @@
         </p>
         <h1 class="page-hero__title reveal">お問い合わせ</h1>
         <p class="page-hero__lead reveal">
-          ご依頼・お見積もり・対応可否のご相談など、下記メールより
-          お気軽にお問い合わせください。
+          ご依頼・お見積もり・対応可否のご相談など、下記フォームよりお送りください。
+          折り返し、担当者よりご返信いたします。
         </p>
       </div>
     </div>
@@ -88,33 +87,274 @@
       </nav>
     </div>
 
-    <!-- =======================================================
-         お問い合わせ（メール）
-         -------------------------------------------------------
-         【開発者向けメモ】
-         現在はメール（k.seq.office@gmail.com）でのお問い合わせです。
-         将来 Google フォームを使う場合は、この .contact-card を
-         フォームの <iframe class="form-embed__frame"> 等に差し替えれば
-         レスポンシブ枠（.form-embed）のスタイルがそのまま使えます。
-       ======================================================= -->
-    <section class="section">
+    <!-- フォーム本体 -->
+    <section class="section" style="padding-top:20px">
       <div class="container">
 
-        <div class="contact-card reveal">
-          <p class="contact-card__label">Email</p>
-          <a class="contact-card__mail" href="mailto:k.seq.office@gmail.com?subject=%E7%A9%8D%E7%AE%97%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%E3%83%BB%E3%81%8A%E8%A6%8B%E7%A9%8D%E3%82%8A">k.seq.office@gmail.com</a>
-          <p class="contact-card__note">
-            図面・対応してほしい工種・希望納期などを添えていただくと、
-            お見積りがスムーズです。対応可否のご相談だけでもお気軽にどうぞ。
-          </p>
-          <p class="contact-card__actions">
-            <a class="btn btn--primary btn--lg btn--arrow" href="mailto:k.seq.office@gmail.com?subject=%E7%A9%8D%E7%AE%97%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%E3%83%BB%E3%81%8A%E8%A6%8B%E7%A9%8D%E3%82%8A">メールで問い合わせる</a>
-          </p>
-          <p class="contact-card__alt">
-            Instagram の DM でも受け付けています：
-            <a href="https://www.instagram.com/k.seq.office" target="_blank" rel="noopener noreferrer">@k.seq.office</a>
-          </p>
+        <!-- エンドポイント未設定時のお知らせ（JSで表示切替） -->
+        <div class="cf-banner cf-banner--mock" id="cf-banner-mock" hidden>
+          <p><strong>テストモード</strong>：フォームの送信先が未設定のため、送信しても実際には受け付けられません。
+          正式な運用を開始するまで、お手数ですが
+          <a href="mailto:k.seq.office@gmail.com">k.seq.office@gmail.com</a> までメールでご連絡ください。</p>
         </div>
+
+        <!-- 編集モード -->
+        <form class="cf-form" id="cf-form" data-stage="edit" novalidate aria-labelledby="cf-title">
+          <h2 class="cf-title reveal" id="cf-title">お問い合わせフォーム</h2>
+          <p class="cf-note reveal">
+            <span class="cf-req">*</span> は必須項目です。
+            対応範囲：RC造の躯体積算（土・コンクリート・型枠・鉄筋・杭）、数量入力、一部工種・スポット対応です。
+            木造・PC造・仕上積算・外構積算は対応できません。
+          </p>
+
+          <!-- 全体エラー -->
+          <div class="cf-alert cf-alert--error reveal" id="cf-alert" role="alert" aria-live="assertive" hidden>
+            <p id="cf-alert-text"></p>
+          </div>
+
+          <!-- ========== 1. お客様情報 ========== -->
+          <fieldset class="cf-section reveal">
+            <legend class="cf-section__legend"><span class="cf-section__no">01</span> お客様情報</legend>
+
+            <div class="cf-row">
+              <label class="cf-field">
+                <span class="cf-label">お名前 <span class="cf-req">*</span></span>
+                <input type="text" name="name" id="f-name" autocomplete="name" maxlength="100" required>
+                <span class="cf-error" data-for="name"></span>
+              </label>
+              <label class="cf-field">
+                <span class="cf-label">会社名・屋号</span>
+                <input type="text" name="company" id="f-company" autocomplete="organization" maxlength="120">
+                <span class="cf-error" data-for="company"></span>
+              </label>
+            </div>
+
+            <div class="cf-row">
+              <label class="cf-field">
+                <span class="cf-label">メールアドレス <span class="cf-req">*</span></span>
+                <input type="email" name="email" id="f-email" autocomplete="email" inputmode="email" maxlength="254" required>
+                <span class="cf-hint">ご返信先になります。お間違いのないようご確認ください。</span>
+                <span class="cf-error" data-for="email"></span>
+              </label>
+              <label class="cf-field">
+                <span class="cf-label">お電話番号</span>
+                <input type="tel" name="phone" id="f-phone" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="例：090-0000-0000">
+                <span class="cf-error" data-for="phone"></span>
+              </label>
+            </div>
+
+            <div class="cf-row">
+              <label class="cf-field">
+                <span class="cf-label">業種 <span class="cf-req">*</span></span>
+                <select name="industry" id="f-industry" required>
+                  <option value="">選択してください</option>
+                  <option>ゼネコン</option>
+                  <option>工務店</option>
+                  <option>建築積算事務所</option>
+                  <option>設計事務所</option>
+                  <option>個人事業主</option>
+                  <option>その他</option>
+                </select>
+                <span class="cf-error" data-for="industry"></span>
+              </label>
+              <label class="cf-field">
+                <span class="cf-label">お問い合わせ目的 <span class="cf-req">*</span></span>
+                <select name="purpose" id="f-purpose" required>
+                  <option value="">選択してください</option>
+                  <option>見積依頼</option>
+                  <option>対応可否の相談</option>
+                  <option>業務内容・料金の相談</option>
+                  <option>スポット・短期依頼の相談</option>
+                  <option>その他のご相談</option>
+                </select>
+                <span class="cf-error" data-for="purpose"></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- ========== 2. 案件情報 ========== -->
+          <fieldset class="cf-section reveal">
+            <legend class="cf-section__legend"><span class="cf-section__no">02</span> 案件情報（分かる範囲で）</legend>
+
+            <div class="cf-row">
+              <label class="cf-field cf-field--full">
+                <span class="cf-label">案件名</span>
+                <input type="text" name="project_name" id="f-project" maxlength="120" placeholder="例：〇〇ビル新築工事">
+              </label>
+            </div>
+
+            <div class="cf-row">
+              <label class="cf-field">
+                <span class="cf-label">建物種別</span>
+                <select name="building_type" id="f-bldg">
+                  <option value="">選択してください</option>
+                  <option>共同住宅</option>
+                  <option>事務所</option>
+                  <option>店舗</option>
+                  <option>工場・倉庫</option>
+                  <option>戸建</option>
+                  <option>その他</option>
+                </select>
+              </label>
+              <label class="cf-field">
+                <span class="cf-label">構造</span>
+                <select name="structure" id="f-struct">
+                  <option value="">選択してください</option>
+                  <option>RC造</option>
+                  <option>RC造＋S造（混構造）</option>
+                  <option>その他</option>
+                </select>
+                <span class="cf-hint">木造・PC造は対応不可です。</span>
+              </label>
+            </div>
+
+            <div class="cf-row">
+              <label class="cf-field">
+                <span class="cf-label">階数</span>
+                <input type="text" name="floors" id="f-floors" maxlength="30" placeholder="例：地上5階・地下1階">
+              </label>
+              <label class="cf-field">
+                <span class="cf-label">延床面積</span>
+                <input type="text" name="floor_area" id="f-area" maxlength="30" placeholder="例：約1,500㎡">
+              </label>
+            </div>
+
+            <div class="cf-row">
+              <fieldset class="cf-field cf-field--full cf-checkgroup">
+                <legend class="cf-label">依頼工種（複数選択可）</legend>
+                <div class="cf-checks">
+                  <label class="cf-check"><input type="checkbox" name="work_types" value="土"><span>土</span></label>
+                  <label class="cf-check"><input type="checkbox" name="work_types" value="コンクリート"><span>コンクリート</span></label>
+                  <label class="cf-check"><input type="checkbox" name="work_types" value="型枠"><span>型枠</span></label>
+                  <label class="cf-check"><input type="checkbox" name="work_types" value="鉄筋"><span>鉄筋</span></label>
+                  <label class="cf-check"><input type="checkbox" name="work_types" value="杭"><span>杭</span></label>
+                  <label class="cf-check"><input type="checkbox" name="work_types" value="数量入力のみ"><span>数量入力のみ</span></label>
+                  <label class="cf-check"><input type="checkbox" name="work_types" value="未定・相談希望"><span>未定・相談希望</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="cf-row">
+              <label class="cf-field">
+                <span class="cf-label">図面の準備状況</span>
+                <select name="drawing_status" id="f-drawing">
+                  <option value="">選択してください</option>
+                  <option>意匠・構造図あり</option>
+                  <option>構造図のみあり</option>
+                  <option>確認申請図のみ</option>
+                  <option>現在作成中</option>
+                  <option>これから準備</option>
+                </select>
+              </label>
+              <label class="cf-field">
+                <span class="cf-label">希望納期の区分</span>
+                <select name="deadline_type" id="f-dltype">
+                  <option value="">選択してください</option>
+                  <option>急ぎ（1〜2週間以内）</option>
+                  <option>通常（2〜4週間程度）</option>
+                  <option>相談希望</option>
+                  <option>未定</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="cf-row">
+              <label class="cf-field">
+                <span class="cf-label">希望納期（具体の日付）</span>
+                <input type="text" name="deadline" id="f-deadline" maxlength="60" placeholder="例：2026/01/末、2026-02-10 など">
+              </label>
+              <label class="cf-field">
+                <span class="cf-label">納品書式</span>
+                <select name="delivery_format" id="f-delivery">
+                  <option value="">選択してください</option>
+                  <option>Excel</option>
+                  <option>PDF</option>
+                  <option>Excel＋PDF</option>
+                  <option>先方指定フォーム</option>
+                  <option>相談希望</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- ========== 3. ご相談内容 ========== -->
+          <fieldset class="cf-section reveal">
+            <legend class="cf-section__legend"><span class="cf-section__no">03</span> ご相談内容</legend>
+
+            <div class="cf-row">
+              <label class="cf-field cf-field--full">
+                <span class="cf-label">相談内容 <span class="cf-req">*</span></span>
+                <textarea name="message" id="f-message" rows="7" maxlength="4000" required
+                  placeholder="お問い合わせの背景、確認したい点、ご希望などをご記入ください。&#10;（例）◯◯造の躯体数量拾いを依頼したい。設計図は共有可能。希望納期・予算もあればご記入ください。"></textarea>
+                <span class="cf-hint">4,000文字以内</span>
+                <span class="cf-error" data-for="message"></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- ========== 4. 同意 ========== -->
+          <fieldset class="cf-section reveal">
+            <legend class="cf-section__legend"><span class="cf-section__no">04</span> プライバシーポリシーへの同意</legend>
+            <label class="cf-consent">
+              <input type="checkbox" name="privacy_consent" id="f-consent" required>
+              <span>
+                <a href="privacy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
+                を確認し、上記内容に同意のうえ送信します。<span class="cf-req">*</span>
+              </span>
+            </label>
+            <span class="cf-error" data-for="privacy_consent"></span>
+          </fieldset>
+
+          <!-- 隠しフィールド -->
+          <div class="cf-hidden" aria-hidden="true">
+            <!-- ハニーポット：ボットが埋めがち。人間は空のまま。 -->
+            <label>URL（送信しないでください）<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            <!-- リクエストID・開封時刻は JS で埋めます -->
+            <input type="hidden" name="request_id" id="f-request-id">
+            <input type="hidden" name="ts_opened" id="f-ts-opened">
+          </div>
+
+          <div class="cf-actions reveal">
+            <button type="submit" class="btn btn--primary btn--lg btn--arrow" id="cf-submit-edit">入力内容を確認する</button>
+          </div>
+        </form>
+
+        <!-- 確認モード -->
+        <section class="cf-confirm reveal" id="cf-confirm" hidden aria-labelledby="cf-confirm-title">
+          <h2 class="cf-title" id="cf-confirm-title">入力内容の確認</h2>
+          <p class="cf-note">内容に誤りがなければ「送信する」を、修正する場合は「内容を修正する」を押してください。</p>
+
+          <dl class="cf-review" id="cf-review"></dl>
+
+          <div class="cf-alert cf-alert--error" id="cf-confirm-alert" role="alert" aria-live="assertive" hidden>
+            <p id="cf-confirm-alert-text"></p>
+          </div>
+
+          <div class="cf-actions cf-actions--dual">
+            <button type="button" class="btn btn--outline btn--lg" id="cf-back">内容を修正する</button>
+            <button type="button" class="btn btn--primary btn--lg btn--arrow" id="cf-send">送信する</button>
+          </div>
+        </section>
+
+        <!-- 完了モード -->
+        <section class="cf-done reveal" id="cf-done" hidden aria-labelledby="cf-done-title">
+          <h2 class="cf-title" id="cf-done-title">お問い合わせを受け付けました</h2>
+          <p class="cf-note">
+            お問い合わせありがとうございます。ご入力いただいた内容を確認のうえ、ご返信いたします。<br>
+            以下の受付番号を控えとしてご保管ください。自動返信メールも送信しております（届かない場合は迷惑メールフォルダもご確認ください）。
+          </p>
+          <p class="cf-receipt" id="cf-receipt" aria-live="polite">受付番号：&nbsp;<span id="cf-receipt-no">—</span></p>
+          <p class="cf-done__back"><a href="index.html">HOME へ戻る</a></p>
+        </section>
+
+        <!-- 副次窓口（フォーム以外の連絡先） -->
+        <aside class="cf-alt reveal">
+          <p class="cf-alt__label">フォームが送れない場合</p>
+          <p>
+            メール：<a href="mailto:k.seq.office@gmail.com" data-cf-link="email">k.seq.office@gmail.com</a>
+            ／ Instagram DM：<a href="https://www.instagram.com/k.seq.office" target="_blank" rel="noopener noreferrer" data-cf-link="instagram">@k.seq.office</a>
+          </p>
+        </aside>
 
       </div>
     </section>
@@ -161,5 +401,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
 </body>
 </html>
