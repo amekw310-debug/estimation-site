@@ -1,5 +1,5 @@
 ---
-id: "009"
+id: "008"
 title: "RC造の躯体積算とは？数量拾いの対象となる5つの工種を解説"
 seo_title: "RC造の躯体積算とは？数量拾いの対象となる5つの工種を解説"
 slug: "rc-structural-estimation"
