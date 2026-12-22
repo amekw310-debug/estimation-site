@@ -941,15 +941,31 @@ function cellTextRule_(range, text, bg, fg) {
 
 
 /* ===========================================================
- *  （任意）開発者向けセルフテスト。GAS エディタから手動実行する。
+ *  セルフテスト（Apps Script の「関数を選択」から選び、▶ で実行）
+ *
+ *  末尾にアンダースコアを付けない名前にしてあるため、関数選択欄に
+ *  表示されます（アンダースコア末尾の関数は private 扱いで出ません）。
+ *
+ *  動作：
+ *   1. setupSpreadsheet() を一度実行（既にセットアップ済みなら
+ *      ヘッダ・書式の確認のみ、データ行は削除しません）
+ *   2. 疑似的な POST 本体を組み立てて doPost() を呼ぶ
+ *   3. スプレッドシートに 1 行追加され、
+ *      管理者通知が k.seq.office@gmail.com に、
+ *      自動返信が k.seq.office+test01@gmail.com（＝同じ受信箱）に届きます
+ *
+ *  ※ テスト宛先は Gmail の「+エイリアス」を使っており、実在のお客様
+ *     データではありません。何度実行しても request_id が毎回異なるため
+ *     新規行として登録されます（冪等性の確認には、同じ request_id で
+ *     2 回呼び出す別のテストを使ってください）。
  * =========================================================== */
-function selftest_() {
+function selftest() {
   console.log('setupSpreadsheet ->', setupSpreadsheet());
   var mock = {
     postData: { contents: JSON.stringify({
       request_id: 'test-' + Date.now(),
       name: 'テスト太郎', company: '株式会社テスト',
-      email: 'test@example.com', phone: '03-0000-0000',
+      email: 'k.seq.office+test01@gmail.com', phone: '03-0000-0000',
       industry: 'ゼネコン', purpose: '見積依頼',
       project_name: 'テスト案件', building_type: '事務所', structure: 'RC造',
       floors: '地上5階', floor_area: '1500㎡',
