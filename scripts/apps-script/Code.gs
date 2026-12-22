@@ -12,6 +12,12 @@
  * 公開リポジトリに秘密情報は書きません。
  * 可変値は PropertiesService（スクリプトプロパティ）に保存してください。
  *
+ * 必要な OAuth スコープ（最小構成）：
+ *   https://www.googleapis.com/auth/spreadsheets   ― SpreadsheetApp.*
+ *   https://www.googleapis.com/auth/gmail.send     ― GmailApp.sendEmail(...)
+ *   （UrlFetchApp / ScriptApp / MailApp.sendEmail は使わないため、
+ *     script.external_request / script.scriptapp / script.send_mail は不要）
+ *
  * 必要なスクリプトプロパティ（初回のみ設定）：
  *   SPREADSHEET_ID   ― このスクリプトが書き込むスプレッドシートのID
  *   ADMIN_EMAIL      ― 管理者通知の宛先（例：k.seq.office@gmail.com）
@@ -430,6 +436,11 @@ function updateSendStatus_(sheet, row, which, result) {
  * =========================================================== */
 
 function getGmailQuotaOrNull_() {
+  // MailApp.getRemainingDailyQuota() は script.send_mail スコープが必要。
+  // 最小権限設定（gmail.send のみ）では例外になるため null で縮退する。
+  // null のときは quota 情報なしとして送信を試み、Gmail 側のハード上限
+  // (100/日) で失敗した場合は sendAdminNotification_/sendAutoReply_ の
+  // try/catch が「失敗」として送信状況列に記録する。
   try { return MailApp.getRemainingDailyQuota(); }
   catch (_) { return null; }
 }
