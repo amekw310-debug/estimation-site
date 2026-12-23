@@ -389,7 +389,7 @@ function issueReceiptNo_(sheet) {
  * =========================================================== */
 
 function buildInquiryRow_(c, receiptNo, nowStr, props) {
-  var policyVer = props.get('POLICY_VERSION') || '';
+  var policyVer = props.getProperty('POLICY_VERSION') || '';
   // 数式インジェクション対策は safeCell_ で統一適用
   return [
     safeCell_(nowStr),                 // 受付日時
@@ -570,7 +570,7 @@ function buildAutoReplyBody_(receiptNo) {
 
 function setupSpreadsheet() {
   var props = getProps_();
-  var ssId = props.get('SPREADSHEET_ID');
+  var ssId = props.getProperty('SPREADSHEET_ID');
   var ss = ssId ? SpreadsheetApp.openById(ssId) : SpreadsheetApp.getActiveSpreadsheet();
   if (!ss) throw new Error('スプレッドシートが特定できません。先にスクリプトプロパティ SPREADSHEET_ID を設定してください。');
 
@@ -875,13 +875,13 @@ function jsonOutput(obj) {
 function getProps_() { return PropertiesService.getScriptProperties(); }
 
 function getRequiredProp_(props, key) {
-  var v = props.get(key);
+  var v = props.getProperty(key);
   if (!v) throw new Error('MissingScriptProperty:' + key);
   return v;
 }
 
 function numProp_(props, key, dflt) {
-  var v = parseInt(props.get(key), 10);
+  var v = parseInt(props.getProperty(key), 10);
   return (isNaN(v) || v < 0) ? dflt : v;
 }
 
