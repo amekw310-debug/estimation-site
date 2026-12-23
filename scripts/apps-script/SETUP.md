@@ -66,7 +66,7 @@ HP 側のソースコード側は Claude Code が反映済みです。
 | --- | --- |
 | `SPREADSHEET_ID` | ステップ 2 で控えた**スプレッドシートID**（長い英数字） |
 | `ADMIN_EMAIL` | `k.seq.office@gmail.com` |
-| `POLICY_VERSION` | `2026-12-20` |
+| `POLICY_VERSION` | `2026-12-23`（privacy.html の最終改定日と同じ文字列。改定のたびに両方を揃えてください） |
 
 4. **「スクリプト プロパティを保存」** をクリック。
 
