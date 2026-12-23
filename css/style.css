@@ -1428,3 +1428,333 @@ select:focus-visible {
   .work-photos { gap: 10px; }
   .work-photos figcaption { font-size: 0.66rem; padding: 7px 8px; }
 }
+
+/* =============================================================
+   12. お問い合わせフォーム（contact.html）
+   -------------------------------------------------------------
+   既存の --paper / --ink / --accent / --line などのトークンを
+   そのまま使い、色や影を新規追加しません。1 ページ内で
+   data-stage="edit|confirm|done" を切り替える構成です。
+   ============================================================= */
+
+/* バナー（モック動作中のお知らせ） */
+.cf-banner {
+  max-width: 800px;
+  margin: 0 auto 28px;
+  padding: 14px 18px;
+  border: 1px solid var(--line-2);
+  background: #fff8ec;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.8;
+  border-radius: var(--radius);
+}
+.cf-banner p { margin: 0; }
+.cf-banner strong { color: var(--accent-2); }
+
+/* フォーム全体 */
+.cf-form,
+.cf-confirm,
+.cf-done {
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 40px 36px;
+}
+.cf-title {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.cf-note {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+.cf-req { color: var(--accent); font-weight: 700; margin-left: 2px; }
+
+/* セクション（入力枠） */
+.cf-section {
+  border: none;
+  margin: 0 0 28px;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--line);
+}
+.cf-section:first-of-type { border-top: 0; padding-top: 0; }
+.cf-section__legend {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin: 0 0 18px;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+.cf-section__no {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  padding-top: 0.2em;
+}
+
+/* 行・列 */
+.cf-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+.cf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.cf-field--full { grid-column: 1 / -1; }
+.cf-label {
+  font-size: 0.86rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+.cf-hint {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+.cf-error {
+  color: var(--accent-2);
+  font-size: 0.82rem;
+  min-height: 1em;
+  line-height: 1.5;
+}
+
+/* 入力コントロール */
+.cf-field input[type="text"],
+.cf-field input[type="email"],
+.cf-field input[type="tel"],
+.cf-field select,
+.cf-field textarea {
+  width: 100%;
+  padding: 11px 13px;
+  font-family: var(--font-jp);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.cf-field textarea { line-height: 1.8; resize: vertical; }
+.cf-field select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%),
+                    linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 32px;
+}
+.cf-field input:focus,
+.cf-field select:focus,
+.cf-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(193, 90, 36, 0.14);
+}
+.cf-field input.is-invalid,
+.cf-field select.is-invalid,
+.cf-field textarea.is-invalid {
+  border-color: var(--accent-2);
+  background: #fff6f3;
+}
+
+/* チェックボックス群（依頼工種） */
+.cf-checkgroup {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.cf-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+.cf-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px 9px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--paper);
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  transition: border-color var(--transition), background var(--transition);
+}
+.cf-check input { accent-color: var(--accent); margin: 0; }
+.cf-check:has(input:checked) {
+  border-color: var(--accent);
+  background: #fff4ec;
+  color: var(--ink);
+}
+
+/* 同意チェック */
+.cf-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  border-radius: var(--radius);
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+.cf-consent input { margin-top: 0.4em; accent-color: var(--accent); }
+.cf-consent a { color: var(--accent); text-decoration: underline; }
+
+/* 送信ボタン行 */
+.cf-actions {
+  margin-top: 28px;
+  text-align: center;
+}
+.cf-actions .btn { min-width: 240px; }
+.cf-actions--dual {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.cf-actions--dual .btn { min-width: 200px; }
+.cf-form.is-sending { opacity: 0.7; pointer-events: none; }
+
+/* 全体エラー・確認エラーの帯 */
+.cf-alert {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+.cf-alert--error {
+  background: #fde8e0;
+  color: var(--accent-2);
+  border: 1px solid #f0bba6;
+}
+.cf-alert p { margin: 0; }
+
+/* 隠しフィールド（ハニーポット等） */
+.cf-hidden {
+  position: absolute !important;
+  left: -9999px !important;
+  top: auto !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+/* 確認画面 */
+.cf-review {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 2px 20px;
+  margin: 24px 0 8px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: var(--radius);
+}
+.cf-review dt {
+  padding: 10px 0;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+  border-top: 1px solid var(--line);
+}
+.cf-review dd {
+  margin: 0;
+  padding: 10px 0;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  border-top: 1px solid var(--line);
+  word-break: break-word;
+}
+.cf-review dt:first-of-type,
+.cf-review dd:first-of-type { border-top: 0; }
+.cf-review__empty { color: var(--muted); }
+.cf-review__pre {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--font-jp);
+  font-size: 0.95rem;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 完了画面 */
+.cf-done {
+  text-align: center;
+}
+.cf-done .cf-note { max-width: 32em; margin-left: auto; margin-right: auto; }
+.cf-receipt {
+  display: inline-block;
+  margin: 24px auto 20px;
+  padding: 14px 24px;
+  border: 1px dashed var(--line-2);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  border-radius: var(--radius);
+}
+.cf-done__back { margin: 20px 0 0; }
+.cf-done__back a { color: var(--accent); }
+
+/* 副次窓口（フォーム外） */
+.cf-alt {
+  max-width: 800px;
+  margin: 36px auto 0;
+  padding: 18px 22px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+.cf-alt__label {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.cf-alt a { color: var(--accent); }
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+  .cf-form, .cf-confirm, .cf-done { padding: 28px 20px; }
+  .cf-row { grid-template-columns: 1fr; gap: 14px; }
+  .cf-review { grid-template-columns: 1fr; padding: 16px 18px; gap: 0; }
+  .cf-review dt { padding-bottom: 2px; border-top: 1px solid var(--line); }
+  .cf-review dd { padding-top: 4px; padding-bottom: 12px; border-top: 0; }
+  .cf-review dt:first-of-type { border-top: 0; }
+  .cf-actions--dual { flex-direction: column; }
+  .cf-actions--dual .btn { width: 100%; }
+}

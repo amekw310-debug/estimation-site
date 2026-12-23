@@ -10,7 +10,11 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-P7Q6KTG0QB');
+    // Codespaces / localhost など本番以外のホストでは GA4 を設定しない。
+    // テストが本番 GA4 の集計に混ざらないための安全策。
+    if (location.hostname === 'amekw310-debug.github.io') {
+      gtag('config', 'G-P7Q6KTG0QB');
+    }
   </script>
 
   <title>積算代行とは？外注できる業務範囲と依頼するメリット｜K.seq</title>
