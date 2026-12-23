@@ -16,9 +16,10 @@
 
   /* ---------- 設定 ---------- */
 
-  // GAS で発行した /exec の URL をここに貼ってください。
-  // 空のままでは「モードモード」として動作し、本番の GA4 へ成功イベントは送りません。
-  var CONTACT_ENDPOINT = "";
+  // GAS で発行した /exec の URL。
+  // 空のときは「モックモード」として動作し、本番の GA4 へ成功イベントは送りません。
+  // 再デプロイで URL が変わった場合はここを差し替えてください。
+  var CONTACT_ENDPOINT = "https://script.google.com/macros/s/AKfycbwA0zD7hX2x25NpZ_ib4WZZIpArjoIVCdUcex7brumh3xJ77wY48sgBHqHYtR7MdXbdqg/exec";
 
   // 開封→送信までの最低時間（ms）
   var MIN_OPEN_TO_SUBMIT_MS = 3000;
