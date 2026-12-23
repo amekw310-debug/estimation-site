@@ -4,13 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Google tag (gtag.js) -->
+  <!-- Google tag (gtag.js)
+       Codespaces / localhost など本番以外のホストでは GA4 を設定しない。
+       テスト送信が本番 GA4 の集計（含む generate_lead キーイベント）に
+       混ざらないための安全策。 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P7Q6KTG0QB"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-P7Q6KTG0QB');
+    if (location.hostname === 'amekw310-debug.github.io') {
+      gtag('config', 'G-P7Q6KTG0QB');
+    }
   </script>
 
   <title>お問い合わせ｜K.seq（建築躯体積算・数量拾い）</title>

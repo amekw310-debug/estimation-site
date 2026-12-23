@@ -52,7 +52,17 @@
 
   function trim(s) { return (s == null) ? '' : String(s).trim(); }
 
+  // 本番ドメインのみ GA4 に送る（Codespaces / localhost ではログに留める）。
+  // テスト送信が本番 GA4 に混ざらないための安全策。
+  var GA_PROD_HOST = 'amekw310-debug.github.io';
+  function isGaProd() {
+    try { return location.hostname === GA_PROD_HOST; } catch (_) { return false; }
+  }
   function gtagSafe() {
+    if (!isGaProd()) {
+      try { console.info('[GA4 suppressed on non-prod]', Array.prototype.slice.call(arguments)); } catch (_) {}
+      return;
+    }
     try {
       if (typeof window.gtag === 'function') window.gtag.apply(null, arguments);
     } catch (_) {}
@@ -138,7 +148,9 @@
       request_id:      ridInput ? ridInput.value : '',
       ts_opened:       tsOpened,
       ts_elapsed_ms:   Date.now() - tsOpened,
-      source_page:     location.pathname
+      // 送信元ページはホスト名も含める。テスト行は
+      // "xxxx.app.github.dev/contact.html" のように残り、後で識別・削除しやすい。
+      source_page:     (location.hostname + location.pathname)
     };
   }
 
