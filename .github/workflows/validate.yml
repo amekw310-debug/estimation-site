@@ -19,6 +19,11 @@ jobs:
     steps:
       - name: チェックアウト
         uses: actions/checkout@v4
+        with:
+          # sitemap.xml の <lastmod> を git log で算出するため、
+          # 全履歴が必要（デフォルトの shallow clone では全ファイルが
+          # HEAD コミット日付になり、生成物と不一致になる）
+          fetch-depth: 0
 
       - name: Python セットアップ
         uses: actions/setup-python@v5
