@@ -59,6 +59,32 @@
 - GitHub Actions からの自動コミット・main への自動 push は行わない（`validate.yml` は検証のみ）。
 - GitHub Pages の公開設定を勝手に変更しない。変更が必要な場合は理由と手順を報告し、承認を得る。
 
+## SEO・構造化データの共通ルール
+
+全ページに次を必ず設定する（既存ページ・新規追加ページとも）。
+
+1. **canonical**：絶対URL（`https://amekw310-debug.github.io/estimation-site/<path>`）を `<link rel="canonical">` で設定。
+2. **JSON-LD @graph**：全ページで共通の `Organization` と `WebSite` を同じ `@id` で宣言する。
+   - Organization @id: `https://amekw310-debug.github.io/estimation-site/#organization`
+   - WebSite @id: `https://amekw310-debug.github.io/estimation-site/#website`
+   - サービスやブログ記事の `publisher`・`author`・`isPartOf` は上記 `@id` を参照する（`{"@id": "..."}`）。
+3. **sitemap.xml** は `python3 scripts/build_columns.py` 実行時に自動生成。固定ページの `<lastmod>` は git 最終コミット日付から自動算出。
+4. **コラム記事の JSON-LD** は `scripts/build_columns.py` の `build_sitemap`／記事生成ロジックが自動設定：
+   - `@graph`: `Organization`, `WebSite`, `BlogPosting`, `BreadcrumbList`
+   - BlogPosting は `author` / `publisher` を Organization の `@id` で参照
+5. **コラム一覧ページ (`column/index.html`)** は `templates/column-list.html` 内に `Organization`, `WebSite`, `CollectionPage`, `BreadcrumbList` を固定で宣言。
+6. **Service**（services.html のみ）は `#service` @id、`provider` は Organization の @id を参照。
+7. **FAQPage**（faq.html のみ）は `#faqpage` @id、質問文と回答文は**ページ本文の `<details>/<summary>` の内容と 1 対 1 で一致**させる（不一致はガイドライン違反）。
+8. **架空の著者・所在地・実績・資格・料金・納期を JSON-LD に書かない**。
+9. **Google Search Console の所有権確認 meta タグ**は、**ユーザーから取得コードを受領してから** index.html に追加する。架空のコードを事前に埋め込まない。
+10. **noindex を記事ページに付けない**（draft は `status: "draft"` で生成物自体を出さない運用）。
+
+## robots.txt について（GitHub Pages プロジェクトサイトの制約）
+
+本サイトは GitHub Pages プロジェクトサイト（`amekw310-debug.github.io/estimation-site/`）のため、有効な `robots.txt` は**ホスト直下** (`amekw310-debug.github.io/robots.txt`) に配置する必要がある。これは別リポジトリ（`amekw310-debug/amekw310-debug.github.io`）が必要。
+
+**本リポジトリ内に `robots.txt` を作成してもクローラーは参照しない**ため、作成しない。サイトマップは Google Search Console から直接 URL 送信する運用でカバーする。
+
 ## 記事計画
 
 半年分（24本）のテーマ計画は `COLUMN_PLAN.md` を参照。実際の原稿は都度提供される。

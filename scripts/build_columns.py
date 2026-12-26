@@ -510,33 +510,65 @@ def build_article(a, published):
         )
 
     # JSON-LD（捏造しない：著者は事業者名、画像・日付は実データのみ）
+    # 全ページ共通の Organization と WebSite も同じ @graph に含めて、記事の
+    # publisher/author/isPartOf を @id で参照することで、事業者・サイト・記事の
+    # 関係性を機械可読に表現する。@id は全ページで同一のため、クローラーが
+    # 複数ページを辿るときに同一エンティティとして集約される。
+    org_id = f"{SITE_URL}/#organization"
+    website_id = f"{SITE_URL}/#website"
+    org_entity = {
+        "@type": "Organization",
+        "@id": org_id,
+        "name": SITE_NAME,
+        "url": f"{SITE_URL}/",
+        "logo": f"{SITE_URL}/assets/img/favicon.svg",
+        "sameAs": ["https://www.instagram.com/k.seq.office"],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "k.seq.office@gmail.com",
+            "availableLanguage": ["Japanese"],
+        },
+        "description": "RC造を中心とした建築躯体積算・数量拾い。土・コンクリート・型枠・鉄筋・杭の数量算出、内訳書への数量入力に対応する個人事業。",
+    }
+    website_entity = {
+        "@type": "WebSite",
+        "@id": website_id,
+        "url": f"{SITE_URL}/",
+        "name": SITE_NAME,
+        "description": "建築躯体積算・数量拾いの外注なら K.seq",
+        "publisher": {"@id": org_id},
+        "inLanguage": "ja",
+    }
     article_ld = {
-        "@context": "https://schema.org",
         "@type": "BlogPosting",
+        "@id": f"{url}#blogposting",
         "headline": a["title"],
         "description": a["description"],
         "image": f"{SITE_URL}/{THUMB_DIR_REL}/{a['thumbnail']}",
         "datePublished": a["date"].isoformat(),
-        "author": {"@type": "Organization", "name": SITE_NAME},
-        "publisher": {"@type": "Organization", "name": SITE_NAME},
+        "author": {"@id": org_id},
+        "publisher": {"@id": org_id},
+        "isPartOf": {"@id": website_id},
         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
     }
     if a["updated"]:
         article_ld["dateModified"] = a["updated"].isoformat()
     breadcrumb_ld = {
-        "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "HOME", "item": f"{SITE_URL}/"},
             {"@type": "ListItem", "position": 2, "name": "積算コラム", "item": f"{SITE_URL}/column/"},
-            {"@type": "ListItem", "position": 3, "name": a["title"], "item": url},
+            {"@type": "ListItem", "position": 3, "name": a["title"]},
         ],
+    }
+    graph_ld = {
+        "@context": "https://schema.org",
+        "@graph": [org_entity, website_entity, article_ld, breadcrumb_ld],
     }
     jsonld = (
         '<script type="application/ld+json">\n'
-        + json.dumps(article_ld, ensure_ascii=False, indent=2)
-        + "\n  </script>\n  <script type=\"application/ld+json\">\n"
-        + json.dumps(breadcrumb_ld, ensure_ascii=False, indent=2)
+        + json.dumps(graph_ld, ensure_ascii=False, indent=2)
         + "\n  </script>"
     )
 
@@ -629,11 +661,42 @@ def build_home_section(published):
 # ------------------------------------------------------------------
 # sitemap.xml
 # ------------------------------------------------------------------
+def _git_last_mod(path_rel):
+    """path_rel（リポジトリ相対）の最終コミット日を YYYY-MM-DD で返す。
+    git から取得できなければ今日の日付にフォールバック。
+    """
+    try:
+        result = subprocess.run(
+            ["git", "log", "-1", "--format=%ad", "--date=short", "--", path_rel],
+            cwd=ROOT, capture_output=True, text=True, check=True
+        )
+        d = result.stdout.strip()
+        if d:
+            return d
+    except Exception:
+        pass
+    return datetime.date.today().isoformat()
+
+
+# STATIC_PAGES の各エントリに対応する、lastmod 算出用のリポジトリ内ファイル
+_STATIC_PAGE_SOURCES = {
+    "":              "index.html",
+    "services.html": "services.html",
+    "flow.html":     "flow.html",
+    "faq.html":      "faq.html",
+    "contact.html":  "contact.html",
+    "privacy.html":  "privacy.html",
+    "column/":       "column/index.html",
+}
+
+
 def build_sitemap(published):
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for p in STATIC_PAGES:
-        lines.append("  <url><loc>%s/%s</loc></url>" % (SITE_URL, p))
+        src = _STATIC_PAGE_SOURCES.get(p, p)
+        lm = _git_last_mod(src)
+        lines.append("  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (SITE_URL, p, lm))
     for a in published:
         d = a["updated"] or a["date"]
         lines.append(
