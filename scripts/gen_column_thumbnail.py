@@ -36,8 +36,6 @@ INK     = (34, 52, 86)
 ACCENT  = (193, 90, 36)
 MUTED   = (106, 113, 131)
 GRID    = (34, 52, 86, 24)
-SKETCH  = (34, 52, 86, 35)
-SKETCH_GROUND = ACCENT + (120,)
 
 # 方眼紙グリッド
 GRID_STEP = 40
@@ -74,10 +72,9 @@ LOGO_FONT_SIZE     = 32
 LOGO_RIGHT_MARGIN  = 95
 LOGO_TOP           = 92
 
-# 右下：ビル装飾（細線）
-SKETCH_W, SKETCH_H = 260, 170
-SKETCH_RIGHT       = 95
-SKETCH_BOTTOM      = 95
+# 右下は装飾なし。余白のみ。
+# （以前は細線のビル装飾を描画していたが、機能的役割がない装飾として削除。
+#   タイトルやロゴと競合せず、方眼紙背景のみが見える余白として残す。）
 
 # フォントパス
 FONT_JP        = "/usr/share/fonts/truetype/fonts-japanese-gothic.ttf"
@@ -155,21 +152,7 @@ def generate_thumbnail(no: str, category: str, title: str, subtitle: str, out_pa
     logo_w = d.textlength(logo_text, font=f_logo)
     d.text((W - LOGO_RIGHT_MARGIN - logo_w, LOGO_TOP), logo_text, font=f_logo, fill=INK)
 
-    # --- 右下のビル装飾（薄い細線＋地盤線） ---
-    bx = W - SKETCH_RIGHT - SKETCH_W
-    by = H - SKETCH_BOTTOM - SKETCH_H
-    d.rectangle([(bx, by), (bx + SKETCH_W, by + SKETCH_H)], outline=SKETCH, width=2)
-    # 水平床線（4本）
-    for i in range(1, 5):
-        yy = by + (SKETCH_H // 5) * i
-        d.line([(bx, yy), (bx + SKETCH_W, yy)], fill=SKETCH, width=1)
-    # 柱線（3本）
-    for i in range(1, 4):
-        xx = bx + (SKETCH_W // 4) * i
-        d.line([(xx, by), (xx, by + SKETCH_H)], fill=SKETCH, width=1)
-    # 地盤線
-    d.line([(bx - 40, by + SKETCH_H + 2), (bx + SKETCH_W + 20, by + SKETCH_H + 2)],
-           fill=SKETCH_GROUND, width=2)
+    # 右下は装飾なし（意図的に空白として残す）。
 
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
     base.save(out_path, "PNG", optimize=True)
