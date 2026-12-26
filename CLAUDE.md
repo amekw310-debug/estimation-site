@@ -77,6 +77,9 @@
 7. **FAQPage**（faq.html のみ）は `#faqpage` @id、質問文と回答文は**ページ本文の `<details>/<summary>` の内容と 1 対 1 で一致**させる（不一致はガイドライン違反）。
 8. **架空の著者・所在地・実績・資格・料金・納期を JSON-LD に書かない**。
 9. **Google Search Console の所有権確認 meta タグ**は、**ユーザーから取得コードを受領してから** index.html に追加する。架空のコードを事前に埋め込まない。
+   - 現在 index.html の `<head>` 内に `<meta name="google-site-verification" content="cxrt8ZTQfKS_G5BdkI6gq_Kx9zRy_nCuqVZ8YWrANeE" />` を配置済み。
+   - **このタグは絶対に削除しない**。削除すると GSC で所有権確認が無効になり、インデックス状況・検索パフォーマンス・サイトマップ送信が機能しなくなる。
+   - index.html の自動生成・テンプレート更新時も必ずこのタグを保持する（index.html は手動管理ファイル）。
 10. **noindex を記事ページに付けない**（draft は `status: "draft"` で生成物自体を出さない運用）。
 
 ## robots.txt について（GitHub Pages プロジェクトサイトの制約）
