@@ -143,8 +143,8 @@ K.seqでは、RC造を中心とした建築躯体積算・数量拾いを承っ�
 
 ## 参考資料・出典
 
-- 国土交通省「公共建築工事積算基準等関連資料」：[https://www.mlit.go.jp/gobuild/shiryou_sekisan_unnyou.htm](https://www.mlit.go.jp/gobuild/shiryou_sekisan_unnyou.htm)
-- 国土交通省「営繕工事積算チェックマニュアル（令和8年改定）」：[https://www.mlit.go.jp/gobuild/content/001733158.pdf](https://www.mlit.go.jp/gobuild/content/001733158.pdf)
-- K.seq公式HP：[https://amekw310-debug.github.io/estimation-site/](https://amekw310-debug.github.io/estimation-site/)
+- [国土交通省「公共建築工事積算基準等関連資料」](https://www.mlit.go.jp/gobuild/shiryou_sekisan_unnyou.htm)
+- [国土交通省「営繕工事積算チェックマニュアル（令和8年改定）」](https://www.mlit.go.jp/gobuild/content/001733158.pdf)
+- [K.seq公式HP](https://amekw310-debug.github.io/estimation-site/)
 
 ※ 国土交通省の資料は、積算業務における数量確認や精度管理の考え方を説明するための参考資料です。K.seq独自の業務手順や契約条件を定めるものではありません。

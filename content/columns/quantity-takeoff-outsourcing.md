@@ -153,6 +153,6 @@ K.seqでは、RC造を中心とした建築躯体積算・数量拾いを承っ�
 
 ## 参考資料・出典
 
-- 国土交通省「公共建築数量積算基準（令和5年改定）」：[https://www.mlit.go.jp/gobuild/kijun_touitukijyun_s_a_suuryou_sekisan_kijyun.htm](https://www.mlit.go.jp/gobuild/kijun_touitukijyun_s_a_suuryou_sekisan_kijyun.htm)
+- [国土交通省「公共建築数量積算基準（令和5年改定）」](https://www.mlit.go.jp/gobuild/kijun_touitukijyun_s_a_suuryou_sekisan_kijyun.htm)
 
 ※ 数量の計測・計算に関する一般的な考え方の参考資料として使用しています。すべての民間工事に同基準が適用されるという意味ではありません。

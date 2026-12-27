@@ -137,7 +137,7 @@ K.seqでは、[RC造を中心とした建築躯体積算・数量拾い](../../s
 
 ## 参考資料・出典
 
-- 国土交通省「公共建築数量積算基準」：[https://www.mlit.go.jp/gobuild/kijun_touitukijyun_s_a_suuryou_sekisan_kijyun.htm](https://www.mlit.go.jp/gobuild/kijun_touitukijyun_s_a_suuryou_sekisan_kijyun.htm)
-- 国土交通省「建設業」：[https://www.mlit.go.jp/totikensangyo/const/](https://www.mlit.go.jp/totikensangyo/const/)
+- [国土交通省「公共建築数量積算基準」](https://www.mlit.go.jp/gobuild/kijun_touitukijyun_s_a_suuryou_sekisan_kijyun.htm)
+- [国土交通省「建設業」](https://www.mlit.go.jp/totikensangyo/const/)
 
 ※ 国土交通省のページは、建築積算・建設業に関する一般的な参考情報として掲載しています。建設業全体に関する公開資料であり、積算担当者の人手不足に関する特定の統計を示すものではありません。
