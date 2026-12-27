@@ -144,7 +144,7 @@ K.seqでは、RC造を中心とした[建築躯体積算・数量拾い](../../s
 
 ## 参考資料・出典
 
-- 国土交通省 官庁営繕：[https://www.mlit.go.jp/gobuild/](https://www.mlit.go.jp/gobuild/)
-- 国土交通省 公共建築数量積算基準：[https://www.mlit.go.jp/gobuild/kijun_touitukijyun_s_a_suuryou_sekisan_kijyun.htm](https://www.mlit.go.jp/gobuild/kijun_touitukijyun_s_a_suuryou_sekisan_kijyun.htm)
+- 国土交通省 [官庁営繕](https://www.mlit.go.jp/gobuild/)
+- 国土交通省 [公共建築数量積算基準](https://www.mlit.go.jp/gobuild/kijun_touitukijyun_s_a_suuryou_sekisan_kijyun.htm)
 
 ※ 積算条件や数量算出に関する参考資料として扱っています。外注による費用削減や業務効率化を保証する資料ではありません。

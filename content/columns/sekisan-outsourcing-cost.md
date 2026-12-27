@@ -151,7 +151,7 @@ K.seqでは、RC造を中心とした[建築躯体積算・数量拾い](../../s
 
 ## 参考資料・出典
 
-- K.seq公式HP「料金について」「対応する建築積算業務」：[https://amekw310-debug.github.io/estimation-site/](https://amekw310-debug.github.io/estimation-site/)
-- 国土交通省「公共建築数量積算基準（令和5年改定）」：[https://www.mlit.go.jp/gobuild/kijun_touitukijyun_s_a_suuryou_sekisan_kijyun.htm](https://www.mlit.go.jp/gobuild/kijun_touitukijyun_s_a_suuryou_sekisan_kijyun.htm)
+- [K.seq公式HP「料金について」「対応する建築積算業務」](https://amekw310-debug.github.io/estimation-site/)
+- [国土交通省「公共建築数量積算基準（令和5年改定）」](https://www.mlit.go.jp/gobuild/kijun_touitukijyun_s_a_suuryou_sekisan_kijyun.htm)
 
 ※ 国土交通省の資料は数量積算に関する参考資料です。積算代行事業者の外注料金やK.seqの料金を定めるものではありません。
