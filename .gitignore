@@ -14,3 +14,5 @@ desktop.ini
 # 一時ファイル
 *.tmp
 _preview_tmp.html
+# Lighthouse 計測時に一時的に生成した CLI パッケージ
+node_modules/
