@@ -36,11 +36,11 @@
   --surface:      #fbfbf9;  /* カード・パネルの面 */
   --ink:          #223456;  /* 藍（深い紺藍）：見出し・濃色帯・強い文字 */
   --ink-2:        #333c4c;  /* 本文（やや青みのダークグレー） */
-  --muted:        #6a7183;  /* 補足テキスト（青みグレー） */
+  --muted:        #5c6374;  /* 補足テキスト（青みグレー、WCAG AA 準拠のため彩度維持・明度調整） */
   --line:         #d6d4ce;  /* ヘアライン・罫線 */
   --line-2:       #b7b4ab;  /* やや濃い罫線 */
-  --accent:       #c15a24;  /* アクセント（オレンジ・柿／朱寄せ） */
-  --accent-2:     #9c4419;  /* アクセントの濃い版（ホバー等） */
+  --accent:       #a94d1e;  /* アクセント（オレンジ・柿／朱寄せ、WCAG AA 準拠のため明度調整） */
+  --accent-2:     #8a3d14;  /* アクセントの濃い版（ホバー等） */
   --grid-line:    rgba(34, 52, 86, 0.11); /* 図面グリッドの線（藍みがかる） */
 
   /* --- フォント --- */
@@ -415,7 +415,7 @@ select:focus-visible {
   font-size: 0.68rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #8a90a1;
+  color: #a1a7b8; /* WCAG AA 準拠のため明度調整（濃紺背景 #223456 上で 5.16:1）*/
 }
 
 /* フッターの連絡リンク（メール／Instagram：線画アイコン＋テキスト） */
@@ -459,7 +459,7 @@ select:focus-visible {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: #8a90a1;
+  color: #a1a7b8; /* WCAG AA 準拠のため明度調整（濃紺背景 #223456 上で 5.16:1）*/
 }
 
 /* =============================================================
@@ -1318,7 +1318,10 @@ select:focus-visible {
       rgba(244, 243, 239, 0.74) 50%,
       rgba(244, 243, 239, 0.32) 78%,
       rgba(244, 243, 239, 0.12) 100%),
-    url("../assets/img/hero.jpg");
+    image-set(
+      url("../assets/img/hero.webp") type("image/webp"),
+      url("../assets/img/hero.jpg") type("image/jpeg")
+    );
   background-size: cover, cover;
   background-position: center, center right;
   background-repeat: no-repeat;
@@ -1391,7 +1394,10 @@ select:focus-visible {
 .cta.on-dark {
   background-image:
     linear-gradient(rgba(34, 52, 86, 0.62), rgba(34, 52, 86, 0.72)),
-    url("../assets/img/cta-bg.jpg");
+    image-set(
+      url("../assets/img/cta-bg.webp") type("image/webp"),
+      url("../assets/img/cta-bg.jpg") type("image/jpeg")
+    );
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1413,7 +1419,10 @@ select:focus-visible {
     width: 100%;
     /* ヘッダー背後に隠れる分を加えたバンド高さ */
     height: calc(var(--header-height) + clamp(180px, 42vw, 240px));
-    background-image: url("../assets/img/hero.jpg");
+    background-image: image-set(
+      url("../assets/img/hero.webp") type("image/webp"),
+      url("../assets/img/hero.jpg") type("image/jpeg")
+    );
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
