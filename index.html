@@ -37,6 +37,12 @@
   <meta property="og:image" content="https://amekw310-debug.github.io/estimation-site/assets/img/ogp.png">
   <meta name="twitter:card" content="summary_large_image">
 
+  <!-- LCP 画像を優先フェッチ（モバイルのヒーロー帯 background-image 対策、WebP 優先） -->
+  <!-- WebP 非対応環境は CSS image-set の JPG フォールバックに任せる（preload しない） -->
+  <link rel="preload" as="image" href="assets/img/hero.webp" type="image/webp" fetchpriority="high">
+  <!-- GA4 ドメインへの事前接続（DNS/TCP/TLS の前倒し） -->
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/column.css"><!-- 新着コラムセクション用 -->
   <!-- スクロール表示前に要素を隠す（ちらつき防止）。JS無効・動きを控える設定では付与されず、内容は常に表示されます。 -->
@@ -181,7 +187,7 @@
         </div>
         <div class="prose" data-stagger>
           <figure class="about-figure reveal">
-            <img src="assets/img/about-work.jpg" alt="図面を確認しながら数量を拾い出す作業の様子" loading="lazy" width="1280" height="853">
+            <picture><source srcset="assets/img/about-work.webp" type="image/webp"><img src="assets/img/about-work.jpg" alt="図面を確認しながら数量を拾い出す作業の様子" loading="lazy" width="1280" height="853"></picture>
           </figure>
           <p class="reveal">
             K.seq（ケー・シーク）は、建築躯体積算・数量拾いを中心に、
@@ -250,9 +256,9 @@
           </ul>
 
           <div class="work-photos reveal">
-            <figure><img src="assets/img/work-earth.jpg" alt="土工事（掘削・地業）の現場イメージ" loading="lazy" width="1000" height="1000"><figcaption>土工事</figcaption></figure>
-            <figure><img src="assets/img/work-concrete.jpg" alt="コンクリート工事（打設）の現場イメージ" loading="lazy" width="1000" height="1000"><figcaption>コンクリート工事</figcaption></figure>
-            <figure><img src="assets/img/work-rebar.jpg" alt="鉄筋工事（配筋）の現場イメージ" loading="lazy" width="1000" height="1000"><figcaption>鉄筋工事</figcaption></figure>
+            <figure><picture><source srcset="assets/img/work-earth.webp" type="image/webp"><img src="assets/img/work-earth.jpg" alt="土工事（掘削・地業）の現場イメージ" loading="lazy" width="1000" height="1000"></picture><figcaption>土工事</figcaption></figure>
+            <figure><picture><source srcset="assets/img/work-concrete.webp" type="image/webp"><img src="assets/img/work-concrete.jpg" alt="コンクリート工事（打設）の現場イメージ" loading="lazy" width="1000" height="1000"></picture><figcaption>コンクリート工事</figcaption></figure>
+            <figure><picture><source srcset="assets/img/work-rebar.webp" type="image/webp"><img src="assets/img/work-rebar.jpg" alt="鉄筋工事（配筋）の現場イメージ" loading="lazy" width="1000" height="1000"></picture><figcaption>鉄筋工事</figcaption></figure>
           </div>
 
           <ul class="point reveal" style="margin-top:32px">
@@ -287,7 +293,7 @@
         </div>
         <div>
           <figure class="sec-figure reveal">
-            <img src="assets/img/works.jpg" alt="RC造建築のイメージ（特定の施工実績を示すものではありません）" loading="lazy" width="1600" height="900">
+            <picture><source srcset="assets/img/works.webp" type="image/webp"><img src="assets/img/works.jpg" alt="RC造建築のイメージ（特定の施工実績を示すものではありません）" loading="lazy" width="1600" height="900"></picture>
           </figure>
           <div class="stat-row reveal">
             <div class="stat">
@@ -324,11 +330,11 @@
               <p class="sample-group__title">某大規模RCマンション</p>
               <div class="samples">
                 <figure class="sample">
-                  <img class="sample__img" src="assets/img/sample-rebar.jpg" alt="内訳書サンプル（鉄筋工事）。品名・規格の抜粋で、数量・金額は含みません。" loading="lazy">
+                  <picture><source srcset="assets/img/sample-rebar.webp" type="image/webp"><img class="sample__img" src="assets/img/sample-rebar.jpg" alt="内訳書サンプル（鉄筋工事）。品名・規格の抜粋で、数量・金額は含みません。" loading="lazy"></picture>
                   <figcaption>鉄筋工事</figcaption>
                 </figure>
                 <figure class="sample">
-                  <img class="sample__img" src="assets/img/sample-concrete.jpg" alt="内訳書サンプル（コンクリート工事）。品名・仕様の抜粋で、数量・金額は含みません。" loading="lazy">
+                  <picture><source srcset="assets/img/sample-concrete.webp" type="image/webp"><img class="sample__img" src="assets/img/sample-concrete.jpg" alt="内訳書サンプル（コンクリート工事）。品名・仕様の抜粋で、数量・金額は含みません。" loading="lazy"></picture>
                   <figcaption>コンクリート工事</figcaption>
                 </figure>
               </div>
@@ -338,15 +344,15 @@
               <p class="sample-group__title">某店舗兼事務所</p>
               <div class="samples">
                 <figure class="sample">
-                  <img class="sample__img" src="assets/img/sample-earth.jpg" alt="内訳書サンプル（土工事）。品名・仕様の抜粋で、数量・金額は含みません。" loading="lazy">
+                  <picture><source srcset="assets/img/sample-earth.webp" type="image/webp"><img class="sample__img" src="assets/img/sample-earth.jpg" alt="内訳書サンプル（土工事）。品名・仕様の抜粋で、数量・金額は含みません。" loading="lazy"></picture>
                   <figcaption>土工事</figcaption>
                 </figure>
                 <figure class="sample">
-                  <img class="sample__img" src="assets/img/sample-form.jpg" alt="内訳書サンプル（型枠工事）。品名・仕様の抜粋で、数量・金額は含みません。" loading="lazy">
+                  <picture><source srcset="assets/img/sample-form.webp" type="image/webp"><img class="sample__img" src="assets/img/sample-form.jpg" alt="内訳書サンプル（型枠工事）。品名・仕様の抜粋で、数量・金額は含みません。" loading="lazy"></picture>
                   <figcaption>型枠工事</figcaption>
                 </figure>
                 <figure class="sample">
-                  <img class="sample__img" src="assets/img/sample-concrete2.jpg" alt="内訳書サンプル（コンクリート工事）。品名・仕様の抜粋で、数量・金額は含みません。" loading="lazy">
+                  <picture><source srcset="assets/img/sample-concrete2.webp" type="image/webp"><img class="sample__img" src="assets/img/sample-concrete2.jpg" alt="内訳書サンプル（コンクリート工事）。品名・仕様の抜粋で、数量・金額は含みません。" loading="lazy"></picture>
                   <figcaption>コンクリート工事</figcaption>
                 </figure>
               </div>
@@ -356,7 +362,7 @@
               <p class="sample-group__title">某個人用住居</p>
               <div class="samples">
                 <figure class="sample">
-                  <img class="sample__img" src="assets/img/sample-residence.jpg" alt="内訳書サンプル（土工事・コンクリート工事・型枠工事・鉄筋工事）。品名・仕様の抜粋で、数量・金額は含みません。" loading="lazy">
+                  <picture><source srcset="assets/img/sample-residence.webp" type="image/webp"><img class="sample__img" src="assets/img/sample-residence.jpg" alt="内訳書サンプル（土工事・コンクリート工事・型枠工事・鉄筋工事）。品名・仕様の抜粋で、数量・金額は含みません。" loading="lazy"></picture>
                   <figcaption>土工事・コンクリート工事・型枠工事・鉄筋工事</figcaption>
                 </figure>
               </div>
@@ -386,7 +392,7 @@
         </div>
         <div>
           <figure class="sec-figure reveal">
-            <img src="assets/img/features.jpg" alt="図面にスケールを当てて数量を確認する作業の様子" loading="lazy" width="1600" height="900">
+            <picture><source srcset="assets/img/features.webp" type="image/webp"><img src="assets/img/features.jpg" alt="図面にスケールを当てて数量を確認する作業の様子" loading="lazy" width="1600" height="900"></picture>
           </figure>
           <ul class="spec spec--auto" data-stagger>
             <li class="spec__item reveal">
@@ -445,7 +451,7 @@
         </div>
         <div>
           <figure class="sec-figure reveal">
-            <img src="assets/img/price.jpg" alt="積算・見積のイメージ（机上の図面と電卓）" loading="lazy" width="1600" height="900">
+            <picture><source srcset="assets/img/price.webp" type="image/webp"><img src="assets/img/price.jpg" alt="積算・見積のイメージ（机上の図面と電卓）" loading="lazy" width="1600" height="900"></picture>
           </figure>
           <p class="lead reveal">
             積算料金は、案件ごとにお見積りいたします。下記の内容を確認のうえ、料金・納期をご提示します。
@@ -482,7 +488,7 @@
         </div>
         <div>
           <figure class="sec-figure reveal">
-            <img src="assets/img/flow.jpg" alt="積算のご依頼・やり取りのイメージ" loading="lazy" width="1600" height="900">
+            <picture><source srcset="assets/img/flow.webp" type="image/webp"><img src="assets/img/flow.jpg" alt="積算のご依頼・やり取りのイメージ" loading="lazy" width="1600" height="900"></picture>
           </figure>
           <ol class="flow" data-stagger>
             <li class="flow__item reveal">
@@ -542,7 +548,7 @@
           <div class="col-cards col-cards--home reveal" style="margin-top:24px">
           <article class="col-card" data-category="業務効率化">
             <a class="col-card__link" href="column/sekisan-standardization/">
-              <span class="col-card__thumb"><img src="assets/img/column/sekisan-standardization.png" alt="積算業務の属人化を防ぐための業務標準化と積算外注の活用方法" loading="lazy" width="1200" height="675"></span>
+              <span class="col-card__thumb"><picture><source srcset="assets/img/column/sekisan-standardization.webp" type="image/webp"><img src="assets/img/column/sekisan-standardization.png" alt="積算業務の属人化を防ぐための業務標準化と積算外注の活用方法" loading="lazy" width="1200" height="675"></picture></span>
               <span class="col-card__body">
                 <span class="col-card__meta"><span class="col-card__cat">業務効率化</span><time class="col-card__date" datetime="2027-01-02">2027.01.02</time></span>
                 <span class="col-card__title">積算業務の属人化を防ぐには？業務の標準化と外注の活用方法</span>
@@ -552,7 +558,7 @@
           </article>
           <article class="col-card" data-category="業務効率化">
             <a class="col-card__link" href="column/sekisan-workload-management/">
-              <span class="col-card__thumb"><img src="assets/img/column/sekisan-workload-management.png" alt="積算案件が重なったときの業務負担軽減と積算外注の活用方法" loading="lazy" width="1200" height="675"></span>
+              <span class="col-card__thumb"><picture><source srcset="assets/img/column/sekisan-workload-management.webp" type="image/webp"><img src="assets/img/column/sekisan-workload-management.png" alt="積算案件が重なったときの業務負担軽減と積算外注の活用方法" loading="lazy" width="1200" height="675"></picture></span>
               <span class="col-card__body">
                 <span class="col-card__meta"><span class="col-card__cat">業務効率化</span><time class="col-card__date" datetime="2026-12-30">2026.12.30</time></span>
                 <span class="col-card__title">積算案件が重なったときの業務負担を減らす方法</span>
@@ -562,7 +568,7 @@
           </article>
           <article class="col-card" data-category="躯体積算・数量拾い">
             <a class="col-card__link" href="column/concrete-quantity-takeoff/">
-              <span class="col-card__thumb"><img src="assets/img/column/concrete-quantity-takeoff.png" alt="RC造のコンクリート数量拾いと積算外注時の確認事項" loading="lazy" width="1200" height="675"></span>
+              <span class="col-card__thumb"><picture><source srcset="assets/img/column/concrete-quantity-takeoff.webp" type="image/webp"><img src="assets/img/column/concrete-quantity-takeoff.png" alt="RC造のコンクリート数量拾いと積算外注時の確認事項" loading="lazy" width="1200" height="675"></picture></span>
               <span class="col-card__body">
                 <span class="col-card__meta"><span class="col-card__cat">躯体積算・数量拾い</span><time class="col-card__date" datetime="2026-12-28">2026.12.28</time></span>
                 <span class="col-card__title">コンクリート数量拾いとは？RC造の積算方法と外注時の確認事項</span>
@@ -609,14 +615,14 @@
         <div>
           <p class="site-footer__brand-name">K.seq</p>
           <p class="site-footer__brand-sub">Structural Estimation</p>
-          <a class="footer-social" href="mailto:k.seq.office@gmail.com" aria-label="メールでお問い合わせ（k.seq.office@gmail.com）">
+          <a class="footer-social" href="mailto:k.seq.office@gmail.com" aria-label="k.seq.office@gmail.com（メールでお問い合わせ）">
             <svg class="footer-social__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <rect x="2" y="4" width="20" height="16" rx="2"></rect>
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
             </svg>
             <span>k.seq.office@gmail.com</span>
           </a>
-          <a class="footer-social" href="https://www.instagram.com/k.seq.office" target="_blank" rel="noopener noreferrer" aria-label="Instagram（@k.seq.office）を新しいタブで開く">
+          <a class="footer-social" href="https://www.instagram.com/k.seq.office" target="_blank" rel="noopener noreferrer" aria-label="@k.seq.office（Instagramを新しいタブで開く）">
             <svg class="footer-social__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -641,6 +647,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
