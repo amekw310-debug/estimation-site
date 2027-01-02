@@ -19,7 +19,7 @@ import html as htmlmod
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-SKIP_PREFIX = ("http://", "https://", "mailto:", "tel:", "javascript:", "data:", "#")
+SKIP_PREFIX = ("http://", "https://", "mailto:", "tel:", "javascript:", "data:", "#", "/")
 
 ATTR_RE = re.compile(r'(?:href|src)\s*=\s*"([^"]*)"', re.IGNORECASE)
 

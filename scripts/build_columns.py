@@ -155,6 +155,9 @@ def _inline(s):
 
     def link(m):
         text, url = m.group(1), m.group(2)
+        # 自サイトの絶対URL（ホスト直下の公開パス）は内部扱いにして target=_blank を付けない
+        if url.startswith("https://amekw310-debug.github.io/estimation-site"):
+            return f'<a href="{url}">{text}</a>'
         if url.startswith(("http://", "https://")):
             return f'<a href="{url}" target="_blank" rel="noopener noreferrer">{text}</a>'
         return f'<a href="{url}">{text}</a>'
