@@ -410,12 +410,37 @@ def thumb_src(a, prefix):
     return f"{prefix}{THUMB_DIR_REL}/{a['thumbnail']}"
 
 
+def thumb_webp(a, prefix):
+    """同名の .webp が存在すればパスを返す。なければ空文字。"""
+    img = a["thumbnail"]
+    base, _ = os.path.splitext(img)
+    webp_rel = f"{THUMB_DIR_REL}/{base}.webp"
+    if os.path.isfile(os.path.join(ROOT, webp_rel)):
+        return f"{prefix}{webp_rel}"
+    return ""
+
+
+def thumb_picture(a, prefix, loading_attr='loading="lazy" '):
+    """<picture> で WebP 優先、元形式フォールバックの HTML を返す。"""
+    webp = thumb_webp(a, prefix)
+    fallback = thumb_src(a, prefix)
+    alt = _esc(a["thumbnail_alt"])
+    img_tag = f'<img src="{fallback}" alt="{alt}" {loading_attr}width="1200" height="675">'
+    if webp:
+        return (
+            f'<picture>'
+            f'<source srcset="{webp}" type="image/webp">'
+            f'{img_tag}'
+            f'</picture>'
+        )
+    return img_tag
+
+
 def article_card(a, link, thumb_prefix):
     return (
         f'<article class="col-card" data-category="{_esc(a["category"])}">\n'
         f'            <a class="col-card__link" href="{link}">\n'
-        f'              <span class="col-card__thumb"><img src="{thumb_src(a, thumb_prefix)}" '
-        f'alt="{_esc(a["thumbnail_alt"])}" loading="lazy" width="1200" height="675"></span>\n'
+        f'              <span class="col-card__thumb">{thumb_picture(a, thumb_prefix)}</span>\n'
         f'              <span class="col-card__body">\n'
         f'                <span class="col-card__meta">'
         f'<span class="col-card__cat">{_esc(a["category"])}</span>'
@@ -593,6 +618,7 @@ def build_article(a, published):
         "{{UPDATED_BLOCK}}": updated_block,
         "{{THUMB_SRC}}": thumb_src(a, "../../"),
         "{{THUMB_ALT}}": _esc(a["thumbnail_alt"]),
+        "{{THUMB_PICTURE}}": thumb_picture(a, "../../", loading_attr=""),
         "{{BREADCRUMB_TITLE}}": _esc(a["title"]),
         "{{TOC}}": toc_html,
         "{{BODY}}": body_html,

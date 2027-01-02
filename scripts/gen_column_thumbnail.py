@@ -156,6 +156,9 @@ def generate_thumbnail(no: str, category: str, title: str, subtitle: str, out_pa
 
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
     base.save(out_path, "PNG", optimize=True)
+    # WebP を同時に出力（<picture> での優先配信に利用）
+    webp_path = str(Path(out_path).with_suffix(".webp"))
+    base.convert("RGB").save(webp_path, "WEBP", quality=82, method=6)
     return out_path
 
 
